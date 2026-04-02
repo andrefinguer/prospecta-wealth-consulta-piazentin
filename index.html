@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProspectaWealth — Eder Marcos Piazentin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B3A6B;--navy-2:#2E5FA3;--navy-light:#EEF2F8;--navy-mid:#F8FAFD;--bg:#F4F6F9;--white:#FFFFFF;--text:#1A2332;--text-mid:#4A5568;--text-dim:#8A9BB0;--border:#DDE5F0;--border-strong:#B8CADF;--success:#2E7D52;--success-bg:#E8F5ED;--danger:#C0392B;--danger-bg:#FFF0EE;--gold:#C9A96E;--gold-bg:#FFF8EE;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);}
+.header{background:var(--navy);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;}
+.header-logo{color:white;font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;letter-spacing:.04em;}
+.header-logo span{font-weight:300;color:rgba(255,255,255,.7);}
+.header-tag{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.8);font-size:11px;padding:3px 12px;border-radius:20px;}
+.container{max-width:900px;margin:28px auto;padding:0 20px;}
+.banner{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);border-radius:16px;padding:28px 32px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;box-shadow:0 4px 20px rgba(27,58,107,.2);}
+.banner-left{display:flex;align-items:center;gap:18px;}
+.banner-av{width:56px;height:56px;background:rgba(255,255,255,.15);border-radius:50%;border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:white;flex-shrink:0;}
+.banner-name{color:white;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;}
+.banner-sub{color:rgba(255,255,255,.65);font-size:13px;margin-top:3px;}
+.banner-badge{background:rgba(201,169,110,.2);border:1px solid rgba(201,169,110,.4);color:#F0D090;padding:6px 16px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap;align-self:flex-start;}
+.tabs-wrap{background:white;border-radius:12px;padding:5px;display:flex;gap:3px;margin-bottom:20px;box-shadow:0 1px 3px rgba(27,58,107,.06);overflow-x:auto;}
+.tab{flex:1;padding:9px 12px;text-align:center;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;color:var(--text-dim);transition:all .2s;border:none;background:none;white-space:nowrap;min-width:80px;}
+.tab.active{background:var(--navy);color:white;}
+.tab:hover:not(.active){background:var(--navy-light);color:var(--navy);}
+.tab-content{display:none;}
+.tab-content.active{display:block;animation:fadeIn .3s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:white;border-radius:14px;box-shadow:0 1px 4px rgba(27,58,107,.07);border:1px solid var(--border);overflow:hidden;margin-bottom:16px;}
+.card-hdr{background:var(--navy-mid);padding:13px 18px;border-bottom:1px solid var(--border);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--navy);display:flex;align-items:center;justify-content:space-between;}
+.card-body{padding:18px;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.irow{display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-bottom:1px solid #F4F6F9;font-size:13px;}
+.irow:last-child{border-bottom:none;}
+.irow-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.ic-blue{background:#EEF2F8;}.ic-green{background:var(--success-bg);}.ic-warn{background:#FFFBEB;}
+.irow-col{flex:1;}
+.irow-lbl{color:var(--text-dim);font-size:10px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:1px;}
+.irow-val{color:var(--text);font-weight:600;}
+.irow-val.email{color:var(--navy-2);word-break:break-all;}
+.badge{display:inline-flex;align-items:center;gap:3px;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:600;}
+.b-ativo{background:var(--success-bg);color:var(--success);}
+.b-navy{background:var(--navy-light);color:var(--navy);}
+.b-gold{background:var(--gold-bg);color:#7A5A2A;}
+.b-warn{background:#FFFBEB;color:#B7791F;}
+.tel-item{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--navy-mid);border:1px solid var(--border);border-radius:9px;margin-bottom:7px;}
+.tel-left{display:flex;align-items:center;gap:9px;}
+.tel-num{font-size:14px;font-weight:700;color:var(--text);}
+.tel-info{font-size:10px;color:var(--text-dim);margin-top:1px;}
+.tel-badges{display:flex;gap:5px;align-items:center;flex-wrap:wrap;}
+.wa-badge{background:#25D366;color:white;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+.email-item{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--navy-mid);border:1px solid var(--border);border-radius:9px;margin-bottom:7px;gap:8px;}
+.email-addr{font-size:13px;color:var(--navy-2);font-weight:500;word-break:break-all;}
+.copy-btn{background:var(--navy-light);border:none;color:var(--navy);padding:4px 10px;border-radius:7px;font-size:11px;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap;flex-shrink:0;}
+.copy-btn:hover{background:var(--navy);color:white;}
+.alerta-box{background:#FFFBEB;border:1px solid #F6E05E;border-radius:10px;padding:12px 16px;display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#744210;margin-bottom:16px;line-height:1.5;}
+.alerta-critico{background:var(--danger-bg);border:1px solid rgba(192,57,43,.2);border-radius:10px;padding:12px 16px;display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--danger);margin-bottom:16px;line-height:1.5;}
+.insight-box{background:var(--navy-mid);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-top:14px;}
+.insight-lbl{font-size:11px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;}
+.insight-txt{font-size:13px;color:var(--text-mid);line-height:1.65;}
+.sec-div{font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--text-dim);font-weight:700;margin:14px 0 10px;display:flex;align-items:center;gap:8px;}
+.sec-div::after{content:'';flex:1;height:1px;background:var(--border);}
+.vazio-bloco{background:var(--navy-mid);border:2px dashed var(--border);border-radius:10px;padding:28px;text-align:center;color:var(--text-dim);}
+.vazio-icon{font-size:28px;margin-bottom:8px;opacity:.4;}
+.vazio-title{font-size:14px;font-weight:600;color:var(--text-mid);margin-bottom:4px;}
+.vazio-sub{font-size:12px;line-height:1.5;}
+.serv-bloco{border:1px solid var(--border);border-radius:10px;margin-bottom:14px;overflow:hidden;}
+.serv-hdr{background:var(--navy-mid);padding:12px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.serv-titulo{font-size:13px;font-weight:700;color:var(--navy);}
+.serv-score{padding:3px 10px;border-radius:20px;background:var(--navy-light);color:var(--navy);font-size:11px;font-weight:700;}
+.serv-body{padding:14px 16px;}
+.canal-item{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #F4F6F9;align-items:flex-start;}
+.canal-item:last-child{border-bottom:none;}
+.canal-ico{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.canal-nm{font-size:11px;font-weight:700;color:var(--navy);margin-bottom:2px;}
+.canal-copy{font-size:12px;color:var(--text-mid);font-style:italic;line-height:1.4;}
+.canal-fmt{font-size:11px;color:var(--text-dim);margin-top:3px;}
+.analise-card{background:linear-gradient(135deg,var(--navy),var(--navy-2));border-radius:14px;padding:22px 28px;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:36px;flex-wrap:wrap;}
+.analise-lbl{color:rgba(255,255,255,.55);font-size:10px;text-transform:uppercase;letter-spacing:.15em;margin-bottom:7px;}
+.analise-txt{color:white;font-size:13px;line-height:1.65;max-width:560px;}
+.analise-acoes{display:flex;flex-direction:column;gap:8px;flex-shrink:0;}
+.btn{padding:9px 18px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;border:none;display:inline-flex;align-items:center;gap:6px;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.btn-navy{background:var(--navy);color:white;}.btn-navy:hover{background:var(--navy-2);}
+.btn-outline{background:transparent;border:1px solid var(--border-strong);color:var(--navy);}.btn-outline:hover{background:var(--navy-light);}
+.btn-ghost{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:white;}.btn-ghost:hover{background:rgba(255,255,255,.2);}
+.btn-gmail{background:#EA4335;color:white;}.btn-gmail:hover{opacity:.9;}
+.acoes{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;}
+.regra-box{background:var(--danger-bg);border:1px solid rgba(192,57,43,.2);border-radius:9px;padding:11px 14px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--danger);margin-bottom:16px;}
+.pipeline-btn{position:fixed;bottom:24px;right:24px;background:var(--navy);color:white;border:none;border-radius:50px;padding:12px 22px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(27,58,107,.35);display:flex;align-items:center;gap:6px;z-index:100;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.pipeline-btn:hover{background:var(--navy-2);transform:translateY(-2px);}
+.modal-overlay{position:fixed;inset:0;background:rgba(27,58,107,.35);backdrop-filter:blur(6px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto;}
+.modal-overlay.open{display:flex;}
+.modal{background:white;border:1px solid var(--border);border-radius:14px;width:540px;max-width:95vw;box-shadow:0 20px 60px rgba(27,58,107,.15);}
+.modal-hdr{background:linear-gradient(135deg,var(--navy),var(--navy-2));padding:20px 26px;border-radius:14px 14px 0 0;display:flex;align-items:center;justify-content:space-between;}
+.modal-title{color:white;font-size:16px;font-weight:700;}
+.modal-close-btn{background:rgba(255,255,255,.15);border:none;color:white;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;}
+.modal-body{padding:22px 26px;}
+.form-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#4A70A0;margin-bottom:6px;display:block;}
+.form-input{width:100%;padding:10px 13px;border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--text);background:var(--navy-mid);outline:none;font-family:'DM Sans',sans-serif;margin-bottom:12px;}
+.form-input:focus{border-color:var(--navy);}
+.form-textarea{width:100%;padding:10px 13px;border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--text);background:var(--navy-mid);outline:none;font-family:'DM Sans',sans-serif;margin-bottom:12px;min-height:120px;resize:vertical;}
+.form-textarea:focus{border-color:var(--navy);}
+.modal-footer{display:flex;gap:8px;}
+@media(max-width:768px){
+  .container{padding:0 12px;margin:16px auto;}
+  .banner{padding:18px;flex-direction:column;align-items:flex-start;}
+  .grid-2{grid-template-columns:1fr;}
+  .tabs-wrap{flex-wrap:nowrap;}
+  .analise-card{flex-direction:column;padding:18px;}
+  .analise-acoes{width:100%;flex-direction:row;flex-wrap:wrap;}
+  .acoes .btn{flex:1;justify-content:center;}
+  .pipeline-btn{bottom:16px;right:16px;padding:10px 16px;font-size:12px;}
+  .modal-footer{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-logo">Prospecta<span>Wealth</span></div>
+  <div class="header-tag">Inteligência Patrimonial</div>
+</div>
+
+<div class="container">
+
+  <!-- BANNER -->
+  <div class="banner">
+    <div class="banner-left">
+      <div class="banner-av">EP</div>
+      <div>
+        <div class="banner-name">Eder Marcos Piazentin</div>
+        <div class="banner-sub">64 anos · Piracicaba, SP &amp; Itapeva, SP · CPF Regular</div>
+      </div>
+    </div>
+    <div class="banner-badge">⚠️ Perfil com dados limitados</div>
+  </div>
+
+  <!-- ALERTA PRINCIPAL -->
+  <div class="alerta-critico">
+    🔴 <div><strong>Dados societários não encontrados.</strong> Este perfil não apresenta nenhuma participação societária registrada na Receita Federal. Não há empresas ativas, ocupação declarada ou vínculo comercial identificado. O card foi construído exclusivamente com dados de contato. Recomenda-se investigação adicional antes de qualquer abordagem.</div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs-wrap">
+    <button class="tab active" data-tab="dados">👤 Dados Pessoais</button>
+    <button class="tab" data-tab="rede">🕸️ Rede Societária</button>
+    <button class="tab" data-tab="campanha">🎯 Campanha</button>
+  </div>
+
+  <!-- DADOS PESSOAIS -->
+  <div id="tab-dados" class="tab-content active">
+    <div class="grid-2">
+
+      <div class="card">
+        <div class="card-hdr">👤 Dados Pessoais</div>
+        <div class="card-body">
+          <div class="irow"><div class="irow-icon ic-blue">🎂</div><div class="irow-col"><div class="irow-lbl">Nascimento</div><div class="irow-val">15/10/1961 · 64 anos</div></div></div>
+          <div class="irow"><div class="irow-icon ic-warn">💼</div><div class="irow-col"><div class="irow-lbl">Ocupação</div><div class="irow-val" style="color:var(--text-dim);font-weight:400;">Não declarada</div></div></div>
+          <div class="irow"><div class="irow-icon ic-blue">📍</div><div class="irow-col"><div class="irow-lbl">Residencial · Piracicaba, SP</div><div class="irow-val">R. D. Pedro II, 730 Ap 1502 · Centro</div><div style="font-size:11px;color:var(--text-dim)">CEP 13400-390 · Apartamento de alto padrão</div></div></div>
+          <div class="irow"><div class="irow-icon ic-blue">🏠</div><div class="irow-col"><div class="irow-lbl">Residencial 2 · Itapeva, SP</div><div class="irow-val">R. Dr. Pinheiro, 356 Ap 42 · Centro</div><div style="font-size:11px;color:var(--text-dim)">CEP 18400-005 · Segundo imóvel identificado</div></div></div>
+          <div class="irow"><div class="irow-icon ic-green">✅</div><div class="irow-col"><div class="irow-lbl">Situação CPF</div><div class="irow-val"><span class="badge b-ativo">● Regular</span></div></div></div>
+          <div class="irow"><div class="irow-icon ic-blue">👩</div><div class="irow-col"><div class="irow-lbl">Mãe</div><div class="irow-val">Edvani de Lima Piazentin</div></div></div>
+          <div class="insight-box" style="margin-top:8px;">
+            <div class="insight-lbl">💡 Leitura do perfil</div>
+            <div class="insight-txt">Dois imóveis em cidades distintas (Piracicaba e Itapeva), ambos apartamentos no centro — indicativo de pessoa física com patrimônio imobiliário e possivelmente renda passiva. Sem empresa registrada pode indicar: (a) rentista / patrimônio acumulado, (b) holdings ou ativos fora do CNPJ padrão, (c) profissional liberal sem registro ativo, ou (d) aposentado com patrimônio relevante.</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-hdr">📱 Telefones</div>
+          <div class="card-body">
+            <div class="tel-item">
+              <div class="tel-left"><div class="irow-icon ic-blue">📱</div><div><div class="tel-num">(15) 98137-5151</div><div class="tel-info">PLUS · Alta · Último contato há 4 meses · WhatsApp</div></div></div>
+              <div class="tel-badges"><span class="wa-badge">✅ WA</span><span class="badge b-gold">PLUS · Alta</span></div>
+            </div>
+            <div class="tel-item">
+              <div class="tel-left"><div class="irow-icon ic-blue">☎️</div><div><div class="tel-num">(19) 3436-0096</div><div class="tel-info">Fixo · PLUS · Alta · Último contato há 4 meses</div></div></div>
+              <div class="tel-badges"><span class="badge b-gold">PLUS · Alta</span></div>
+            </div>
+            <div style="font-size:12px;color:var(--text-dim);margin-top:8px;padding:8px;background:var(--navy-mid);border-radius:6px;">
+              ℹ️ DDD 15 = Sorocaba/Itapeva, SP · DDD 19 = Campinas/Piracicaba, SP — consistente com os endereços identificados.
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hdr">✉️ E-mails</div>
+          <div class="card-body">
+            <div class="email-item">
+              <div class="email-addr">ederpiazentin&#64;hotmail&#46;com</div>
+              <button class="copy-btn" data-copy="ederpiazentin@hotmail.com">📋 Copiar</button>
+            </div>
+            <div class="email-item">
+              <div><div style="font-size:10px;color:#4A70A0;font-weight:700;margin-bottom:2px;">LEXXANET — ISP REGIONAL</div><div class="email-addr">ederpia&#64;lexxanet&#46;com&#46;br</div></div>
+              <button class="copy-btn" data-copy="ederpia@lexxanet.com.br">📋 Copiar</button>
+            </div>
+            <div style="font-size:12px;color:var(--text-dim);margin-top:8px;padding:8px;background:var(--navy-mid);border-radius:6px;">
+              ℹ️ E-mail Lexxanet.com.br — provedor regional de internet de Itapeva, SP. Sugere uso antigo de internet local.
+            </div>
+          </div>
+        </div>
+
+        <div class="acoes">
+          <button class="btn btn-gmail" data-action="gmail" data-name="Eder Piazentin" data-email="ederpiazentin@hotmail.com" data-assunto="Gestão do patrimônio pessoal" data-corpo="Eder, meu nome é André Finguer e sou Executive Partner da Somma Family Office. Trabalho com pessoas que acumularam patrimônio relevante ao longo da vida e buscam uma gestão mais estruturada e eficiente. Gostaria de entender um pouco mais sobre sua situação e ver se podemos agregar valor. Teria 15 minutos para uma conversa?">📧 Gmail</button>
+          <button class="btn btn-navy" data-action="pipeline">➕ Pipeline</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- REDE SOCIETÁRIA -->
+  <div id="tab-rede" class="tab-content">
+    <div class="card">
+      <div class="card-hdr">🕸️ Rede Societária</div>
+      <div class="card-body">
+
+        <div class="vazio-bloco">
+          <div class="vazio-icon">🏢</div>
+          <div class="vazio-title">Nenhuma participação societária identificada</div>
+          <div class="vazio-sub">A base de dados não retornou CNPJs vinculados ao CPF de Eder Marcos Piazentin. Não há empresas ativas, baixadas ou em processo de abertura registradas.</div>
+        </div>
+
+        <div class="sec-div" style="margin-top:20px;">Vínculos Familiares Identificados</div>
+        <div style="background:var(--navy-mid);border:1px solid var(--border);border-radius:9px;padding:12px 14px;">
+          <div style="font-size:10px;font-weight:700;color:#4A70A0;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px;">Mãe</div>
+          <div style="font-size:13px;font-weight:600;color:var(--text);">Edvani de Lima Piazentin</div>
+          <div style="font-size:11px;color:var(--text-dim);margin-top:2px;">Não identificada em empresas ativas</div>
+        </div>
+
+        <div class="alerta-box" style="margin-top:16px;">
+          ⚠️ <div><strong>Próximos passos recomendados:</strong> Antes de avançar, vale buscar por escrituras de imóveis em cartórios de Piracicaba e Itapeva, pesquisa judicial no TJSP, e verificação de possíveis CNPJs no nome de familiares ou sócios ocultos. O perfil pode pertencer a um rentista ou detentor de patrimônio imobiliário não formalizado via CNPJ.</div>
+        </div>
+
+        <div class="insight-box">
+          <div class="insight-lbl">💡 Possíveis hipóteses</div>
+          <div class="insight-txt">
+            <strong>Hipótese 1 — Rentista / Patrimônio imobiliário:</strong> Dois apartamentos no centro de cidades relevantes, sem empresa — perfil de pessoa física que acumulou patrimônio imobiliário e vive de renda.<br><br>
+            <strong>Hipótese 2 — Ex-empresário:</strong> 64 anos, pode ter encerrado ou transferido participações societárias antes da data da consulta.<br><br>
+            <strong>Hipótese 3 — Participações via terceiros:</strong> Pode ter holdings em nome de cônjuge, filhos ou sócios não identificados nesta consulta individual.<br><br>
+            <strong>Próxima ação:</strong> Abordagem exploratória para entender o perfil antes de definir estratégia de serviço.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAMPANHA -->
+  <div id="tab-campanha" class="tab-content">
+    <div class="regra-box">🚫 <strong>Regra permanente:</strong> WhatsApp nunca deve ser utilizado como canal de primeiro contato.</div>
+
+    <div class="alerta-box" style="margin-bottom:16px;">
+      ⚠️ <div><strong>Campanha condicionada:</strong> Com dados limitados, a abordagem ideal é exploratória — não assumir serviço antes de entender o perfil real. O objetivo do primeiro contato é descobrir o que ele tem, não vender.</div>
+    </div>
+
+    <div class="serv-bloco">
+      <div class="serv-hdr"><div class="serv-titulo">🔍 Abordagem Exploratória — Perfil Desconhecido</div><span class="serv-score">Prioridade média</span></div>
+      <div class="serv-body">
+        <div style="font-size:13px;color:var(--text-mid);margin-bottom:12px;line-height:1.6;">Sem dados societários, a estratégia é uma abordagem de relacionamento discreta — e-mail direto com tom genuíno de interesse, sem presumir patrimônio ou serviço antes de ouvir o lead.</div>
+        <div class="canal-item">
+          <div class="canal-ico" style="background:#FEE8E7;">📧</div>
+          <div>
+            <div class="canal-nm">Cold E-mail · Tom exploratório · E-mail 1</div>
+            <div class="canal-copy">"Eder, meu nome é André Finguer. Trabalho com pessoas que acumularam patrimônio relevante ao longo da vida e buscam gestão mais estruturada. Gostaria de entender sua situação e ver se posso agregar valor. Teria 15 minutos?"</div>
+            <div class="canal-fmt">ederpiazentin@hotmail.com · Tom discreto · Sem pitch de produto</div>
+          </div>
+        </div>
+        <div class="canal-item">
+          <div class="canal-ico" style="background:#FEE8E7;">📧</div>
+          <div>
+            <div class="canal-nm">E-mail 2 (follow-up) — se não houver resposta</div>
+            <div class="canal-copy">"Eder, apenas retorno o e-mail anterior. Sei que sua agenda é ocupada. Se não for o momento certo, sem problemas. Mas se quiser entender como outros no seu perfil estão organizando o patrimônio, estou à disposição."</div>
+            <div class="canal-fmt">Intervalo de 7 dias · Tom respeitoso de não pressão</div>
+          </div>
+        </div>
+        <div class="canal-item">
+          <div class="canal-ico" style="background:#E8F0FE;">💼</div>
+          <div>
+            <div class="canal-nm">LinkedIn — Busca manual</div>
+            <div class="canal-copy">Buscar por "Eder Piazentin" no LinkedIn para identificar histórico profissional antes de qualquer contato adicional.</div>
+            <div class="canal-fmt">Pesquisa prévia · Não enviar mensagem sem contexto</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ANÁLISE FINAL -->
+  <div class="analise-card">
+    <div>
+      <div class="analise-lbl">Análise ProspectaWealth — Recomendação</div>
+      <div class="analise-txt">
+        Eder Marcos Piazentin (64a) é um perfil com <strong>dados muito limitados</strong> — sem participação societária, sem ocupação declarada. Os indícios disponíveis (dois apartamentos em cidades distintas, telefones PLUS com alta confirmação) sugerem pessoa física ativa com algum patrimônio, mas o perfil real é desconhecido. <strong>Recomendação: abordagem exploratória e leve</strong> antes de qualquer estratégia de serviço. Prioridade baixa até que haja mais contexto.
+      </div>
+    </div>
+    <div class="analise-acoes">
+      <button class="btn btn-ghost" data-action="gmail" data-name="Eder Piazentin" data-email="ederpiazentin@hotmail.com" data-assunto="Gestão do patrimônio pessoal" data-corpo="Eder, meu nome é André Finguer e sou Executive Partner da Somma Family Office. Trabalho com pessoas que acumularam patrimônio relevante ao longo da vida e buscam uma gestão mais estruturada. Gostaria de entender um pouco mais sobre sua situação. Teria 15 minutos para uma conversa?">📧 Enviar E-mail</button>
+      <button class="btn btn-ghost" data-action="pipeline">➕ Pipeline — Baixa prioridade</button>
+    </div>
+  </div>
+
+</div>
+
+<button class="pipeline-btn" id="pipeline-btn">📋 Pipeline (0)</button>
+
+<div class="modal-overlay" id="modal-gmail">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="modal-title" id="gmail-modal-title">📧 Enviar E-mail</div>
+      <button class="modal-close-btn" data-close="modal-gmail">✕</button>
+    </div>
+    <div class="modal-body">
+      <label class="form-lbl">Para</label>
+      <input class="form-input" id="gmail-para">
+      <label class="form-lbl">Assunto</label>
+      <input class="form-input" id="gmail-assunto">
+      <label class="form-lbl">Mensagem</label>
+      <textarea class="form-textarea" id="gmail-corpo"></textarea>
+      <div class="modal-footer">
+        <button class="btn btn-gmail" id="btn-abrir-gmail">📧 Abrir no Gmail</button>
+        <button class="btn btn-outline" id="btn-copy-tpl">📋 Copiar</button>
+        <button class="btn btn-outline" data-close="modal-gmail">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('[data-tab]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
+      document.querySelectorAll('.tab-content').forEach(function(t) { t.classList.remove('active'); });
+      this.classList.add('active');
+      var target = document.getElementById('tab-' + this.getAttribute('data-tab'));
+      if (target) { target.classList.add('active'); }
+    });
+  });
+  document.querySelectorAll('[data-copy]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var txt = this.getAttribute('data-copy');
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(function() { alert('Copiado!'); });
+      } else { prompt('Copie:', txt); }
+    });
+  });
+  var pc = 0;
+  document.querySelectorAll('[data-action="pipeline"]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      pc++;
+      var pb = document.getElementById('pipeline-btn');
+      if (pb) pb.innerHTML = '&#128203; Pipeline (' + pc + ')';
+      alert('Eder Piazentin adicionado ao Pipeline.');
+    });
+  });
+  document.querySelectorAll('[data-action="gmail"]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var name = this.getAttribute('data-name') || '';
+      var email = this.getAttribute('data-email') || '';
+      var assunto = this.getAttribute('data-assunto') || '';
+      var corpo = this.getAttribute('data-corpo') || '';
+      var el = document.getElementById('gmail-modal-title');
+      if (el) el.textContent = 'E-mail para ' + name;
+      document.getElementById('gmail-para').value = email;
+      document.getElementById('gmail-assunto').value = assunto;
+      document.getElementById('gmail-corpo').value = corpo;
+      document.getElementById('modal-gmail').classList.add('open');
+    });
+  });
+  var abrirBtn = document.getElementById('btn-abrir-gmail');
+  if (abrirBtn) {
+    abrirBtn.addEventListener('click', function() {
+      var para = document.getElementById('gmail-para').value;
+      var s = encodeURIComponent(document.getElementById('gmail-assunto').value);
+      var b = encodeURIComponent(document.getElementById('gmail-corpo').value);
+      window.open('https://mail.google.com/mail/?view=cm&to=' + para + '&su=' + s + '&body=' + b, '_blank');
+      document.getElementById('modal-gmail').classList.remove('open');
+    });
+  }
+  var copyBtn = document.getElementById('btn-copy-tpl');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function() {
+      var txt = document.getElementById('gmail-corpo').value;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(function() { alert('Template copiado!'); });
+      }
+    });
+  }
+  document.querySelectorAll('[data-close]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var id = this.getAttribute('data-close');
+      var el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+    });
+  });
+  document.querySelectorAll('.modal-overlay').forEach(function(overlay) {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === this) { this.classList.remove('open'); }
+    });
+  });
+});
+</script>
+</body>
+</html>
